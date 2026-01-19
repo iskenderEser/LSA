@@ -6,20 +6,23 @@
 <title>Öğrenme Stili Değerlendirmesi</title>
 <style>
   :root {
-    --primary-color: #1a1a1a;
+    --primary-color: #003cbb;
+    --primary-light: #3b82f6;
+    --accent-red: #e30a17;
     --secondary-color: #666;
     --border-color: #e6e6e6;
     --bg-light: #fafafa;
-    --accent-color: #0066cc;
-    --success-color: #2e7d32;
+    --bg-white: #ffffff;
+    --text-dark: #111;
+    --success-color: #10b981;
     --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
   body {
     margin: 0;
     padding: 24px 16px 60px;
-    background: #ffffff;
-    color: var(--primary-color);
+    background: var(--bg-white);
+    color: var(--text-dark);
     font-family: var(--font-family);
     line-height: 1.6;
     font-size: 16px;
@@ -31,9 +34,9 @@
   }
   
   h1 {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 700;
-    margin: 0 0 24px;
+    margin: 0 0 8px;
     color: var(--primary-color);
     line-height: 1.3;
   }
@@ -43,7 +46,7 @@
     color: var(--secondary-color);
     margin-bottom: 28px;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
   }
   
   .actions {
@@ -57,53 +60,63 @@
   }
   
   button {
-    border: 2px solid var(--primary-color);
-    background: var(--primary-color);
+    border: none;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
     color: #fff;
-    border-radius: 12px;
-    padding: 12px 20px;
+    border-radius: 8px;
+    padding: 12px 24px;
     font-weight: 600;
     cursor: pointer;
     font-size: 15px;
     transition: all 0.2s ease;
     min-height: 48px;
+    box-shadow: 0 2px 8px rgba(0, 60, 187, 0.2);
   }
   
   button:hover {
-    background: #333;
-    border-color: #333;
-    transform: translateY(-1px);
+    background: linear-gradient(135deg, #002a85 0%, var(--primary-color) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 60, 187, 0.3);
   }
   
   button.secondary {
-    background: #fff;
+    background: var(--bg-white);
     color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    box-shadow: none;
   }
   
   button.secondary:hover {
-    background: #f5f5f5;
+    background: #f0f7ff;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 60, 187, 0.15);
   }
   
   details.cat {
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-left: 4px solid var(--border-color);
+    border-radius: 8px;
     margin: 14px 0;
     overflow: hidden;
-    background: #fff;
-    transition: border-color 0.2s ease;
+    background: var(--bg-white);
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
   
   details.cat:hover {
-    border-color: #ccc;
+    border-color: var(--border-color);
+    border-left-color: var(--primary-light);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
   }
   
   details.cat[open] {
-    border-color: var(--accent-color);
+    border-left-color: var(--primary-color);
+    box-shadow: 0 2px 12px rgba(0, 60, 187, 0.15);
   }
   
   details.cat > summary {
     cursor: pointer;
-    padding: 16px 18px;
+    padding: 16px 20px;
     list-style: none;
     user-select: none;
     position: relative;
@@ -111,13 +124,18 @@
     justify-content: space-between;
     align-items: center;
     font-weight: 600;
-    color: var(--primary-color);
-    background: #fff;
-    transition: background-color 0.2s ease;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    transition: all 0.2s ease;
   }
   
   details.cat > summary:hover {
-    background: #f9f9f9;
+    background: #f8fafc;
+  }
+  
+  details.cat[open] > summary {
+    background: #f0f7ff;
+    color: var(--primary-color);
   }
   
   details.cat > summary::-webkit-details-marker { display: none; }
@@ -127,39 +145,75 @@
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
+    flex: 1;
   }
   
   .cat-title {
     font-weight: 600;
     font-size: 16px;
     line-height: 1.4;
+    color: var(--text-dark);
   }
   
+  details.cat[open] .cat-title {
+    color: var(--primary-color);
+  }
+  
+  .cat-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  
+  /* COUNTER RENK SİSTEMİ - SADECE CSS */
   .cat-counter {
-    background: var(--accent-color);
-    color: white;
-    border-radius: 20px;
-    padding: 2px 10px;
-    font-size: 13px;
-    font-weight: 600;
-    min-width: 28px;
+    background: transparent;
+    color: #000000;
+    border-radius: 16px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 24px;
     text-align: center;
+    transition: all 0.2s ease;
+  }
+  
+  /* Kapalı durumda seçim varsa -> Yeşil arka plan, beyaz yazı */
+  details.cat.has-selection .cat-counter {
+    background: #2e7d32;
+    color: white;
+  }
+  
+  /* Açık durumda -> Kırmızı arka plan, beyaz yazı (seçim durumuna bakılmaksızın) */
+  details.cat[open] .cat-counter {
+    background: #e30a17;
+    color: white;
   }
   
   .cat-icon {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease;
-    color: var(--secondary-color);
+    transition: all 0.3s ease;
+    color: #1565c0;
+    background: #e3f2fd;
+    border-radius: 50%;
     font-weight: bold;
+    font-size: 13px;
+  }
+  
+  details.cat:hover .cat-icon {
+    background: #bbdefb;
+    color: #0d47a1;
   }
   
   details.cat[open] .cat-icon {
     transform: rotate(180deg);
-    color: var(--accent-color);
+    background: var(--primary-color);
+    color: white;
   }
   
   .items {
@@ -167,7 +221,7 @@
     padding: 18px;
     display: grid;
     gap: 12px;
-    background: #fcfcfc;
+    background: #fafcff;
   }
   
   .item {
@@ -176,18 +230,18 @@
     align-items: start;
     gap: 14px;
     padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--bg-light);
+    border-radius: 8px;
+    background: var(--bg-white);
     border: 1px solid #f0f0f0;
     transition: all 0.2s ease;
     cursor: pointer;
   }
   
   .item:hover {
-    background: #f5f5f5;
-    border-color: #e0e0e0;
+    background: #f8fbff;
+    border-color: var(--primary-light);
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.1);
   }
   
   .item input {
@@ -195,7 +249,7 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: var(--accent-color);
+    accent-color: var(--primary-color);
   }
   
   .item-content {
@@ -209,17 +263,17 @@
     display: inline-block;
     min-width: 48px;
     font-weight: 600;
-    color: var(--success-color);
+    color: var(--primary-color);
     margin-right: 6px;
-    font-size: 14px;
-    background: rgba(46, 125, 50, 0.1);
+    font-size: 13px;
+    background: rgba(0, 60, 187, 0.08);
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   
   .txt {
     font-weight: 400;
-    color: var(--primary-color);
+    color: var(--text-dark);
     font-size: 15px;
     line-height: 1.5;
     flex: 1;
@@ -227,17 +281,18 @@
   
   .result {
     margin-top: 28px;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    padding: 20px 24px;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 24px 28px;
     display: none;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background: var(--bg-white);
+    box-shadow: 0 4px 16px rgba(0, 60, 187, 0.12);
   }
   
   .result h2 { 
-    margin: 0 0 16px; 
-    font-size: 18px; 
+    margin: 0 0 20px; 
+    font-size: 20px; 
     color: var(--primary-color);
     font-weight: 700;
   }
@@ -245,165 +300,99 @@
   .row {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
     padding: 10px 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--border-color);
     font-size: 15px;
-    align-items: center;
   }
   
   .row:last-child { 
     border-bottom: none; 
   }
   
-  .row div:first-child {
-    font-weight: 600;
-    color: var(--primary-color);
-  }
-  
-  .row div:last-child {
-    font-weight: 700;
-    color: var(--accent-color);
-    font-size: 16px;
-  }
-  
-  .msg { 
-    margin-top: 16px; 
-    font-weight: 700; 
-    font-size: 16px;
-    color: var(--success-color);
-    padding: 12px 16px;
-    background: rgba(46, 125, 50, 0.1);
+  .msg {
+    margin-top: 20px;
+    padding: 16px 20px;
     border-radius: 8px;
-    border-left: 4px solid var(--success-color);
+    font-weight: 500;
+    font-size: 15px;
+    border-left: 4px solid;
+    transition: all 0.2s ease;
   }
   
-  /* Duyarlı tasarım iyileştirmeleri */
-  @media (max-width: 768px) {
-    body {
-      padding: 16px 12px 40px;
+  @media (max-width: 640px) {
+    body { 
+      padding: 16px 12px 48px; 
       font-size: 15px;
     }
     
-    h1 {
-      font-size: 20px;
-      margin-bottom: 18px;
+    h1 { 
+      font-size: 22px; 
     }
     
-    .description {
-      font-size: 14px;
-      margin-bottom: 20px;
+    .description { 
+      font-size: 14px; 
     }
     
-    details.cat > summary {
-      padding: 14px 16px;
-    }
-    
-    .cat-title {
-      font-size: 15px;
-    }
-    
-    .items {
-      padding: 14px;
+    details.cat > summary { 
+      padding: 14px 16px; 
+      flex-direction: column;
+      align-items: flex-start;
       gap: 10px;
     }
     
-    .item {
-      grid-template-columns: 22px 1fr;
-      gap: 12px;
-      padding: 12px 14px;
+    .cat-header {
+      width: 100%;
     }
     
-    .txt {
-      font-size: 14px;
+    .cat-meta {
+      width: 100%;
+      justify-content: flex-end;
     }
     
-    .id {
-      font-size: 13px;
-      min-width: 44px;
+    .cat-title { 
+      font-size: 15px; 
     }
     
-    .result {
-      padding: 16px 18px;
+    .items { 
+      padding: 14px; 
     }
     
-    .result h2 {
-      font-size: 16px;
+    .item { 
+      padding: 12px 14px; 
+    }
+    
+    .txt { 
+      font-size: 14px; 
     }
     
     button {
       width: 100%;
-      justify-content: center;
+      padding: 14px 20px;
     }
     
     .actions {
       flex-direction: column;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .cat-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    
-    .cat-counter {
-      align-self: flex-start;
-    }
-    
-    .item-content {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    
-    .id {
-      align-self: flex-start;
-    }
-  }
-  
-  /* Yazdırma için stil */
-  @media print {
-    button, .actions {
-      display: none !important;
-    }
-    
-    details.cat {
-      break-inside: avoid;
-      border: 1px solid #000;
-    }
-    
-    details.cat > summary {
-      color: #000;
-    }
-    
-    .result {
-      border: 2px solid #000;
-      display: block !important;
+      width: 100%;
     }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  
-  <h1>Öğrenme Stili Değerlendirmesi</h1>
-  
-  <div class="description">
-    Aşağıdaki kategorilerde size en uygun ifadeleri işaretleyin. Her kategoriden istediğiniz kadar seçim yapabilirsiniz. Değerlendirmeyi tamamladıktan sonra "Sonucu Göster" butonuna tıklayın.
-  </div>
 
-  <!-- Rule 1: Only category headings are visible on the page. No learning style names are shown anywhere in the UI. -->
+  <h1>Öğrenme Stili Değerlendirmesi</h1>
+  <p class="description">Aşağıdaki kategorilerde size en uygun ifadeleri işaretleyin. Her kategoriden istediğiniz kadar seçim yapabilirsiniz. Değerlendirmeyi tamamladıktan sonra "Sonucu Göster" butonuna tıklayın.</p>
 
   
 <details class="cat">
   <summary>
     <div class="cat-header">
       <span class="cat-title">Durumsal Hareket Eğilimi</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -448,151 +437,68 @@
   <summary>
     <div class="cat-header">
       <span class="cat-title">Yenilikçi ve Değişken Ortamlara Yatkınlık</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="10">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="7">
   <div class="item-content">
-    <span class="id">ID 10</span>
-    <span class="txt">Yeni deneyimler arayışındadır.</span>
+    <span class="id">ID 7</span>
+    <span class="txt">Her gün yeni, farklı şeyler yapmaktan keyif alır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="23">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="16">
   <div class="item-content">
-    <span class="id">ID 23</span>
-    <span class="txt">Yeni ve farklı şeylerle uğraşmanın getirdiği zorluklar hoşuna gider.</span>
+    <span class="id">ID 16</span>
+    <span class="txt">Sıklıkla, bir konu üzerinde çalışırken ilgisini başka bir konu çeker.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="79">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="39">
   <div class="item-content">
-    <span class="id">ID 79</span>
-    <span class="txt">Kriz durumlarının yarattığı dram ve heyecandan keyif alır.</span>
+    <span class="id">ID 39</span>
+    <span class="txt">Eski şeyleri yapmanın yeni yollarını düşünmeyi sever.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="74">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="41">
   <div class="item-content">
-    <span class="id">ID 74</span>
-    <span class="txt">Sistematik ve detaylı işlerden çabuk sıkılır.</span>
+    <span class="id">ID 41</span>
+    <span class="txt">Geniş bir arkadaş çevresinin olmasını tercih eder.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="17">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="52">
   <div class="item-content">
-    <span class="id">ID 17</span>
-    <span class="txt">Pratik olanlardan çok sıra dışı, alışılmadık fikirlere daha fazla ilgi duyar.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">Sosyal Etkileşim Eğilimi</span>
-      <span class="cat-counter">0</span>
-    </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="48">
-  <div class="item-content">
-    <span class="id">ID 48</span>
-    <span class="txt">Genellikle, dinlemekten çok konuşur.</span>
+    <span class="id">ID 52</span>
+    <span class="txt">Tartışmalarda sıklıkla ilginç, spontane fikirler ortaya atar.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="58">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="60">
   <div class="item-content">
-    <span class="id">ID 58</span>
-    <span class="txt">Çok konuşmayı seven biridir.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="72">
-  <div class="item-content">
-    <span class="id">ID 72</span>
-    <span class="txt">Genelde ortama neşe katan bir kişidir.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="24">
-  <div class="item-content">
-    <span class="id">ID 24</span>
-    <span class="txt">Neşeli ve spontane insanlardan hoşlanır.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="38">
-  <div class="item-content">
-    <span class="id">ID 38</span>
-    <span class="txt">Sessiz ve düşünceli insanlar onu huzursuz eder.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">Duygusal İfade Eğilimi</span>
-      <span class="cat-counter">0</span>
-    </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="32">
-  <div class="item-content">
-    <span class="id">ID 32</span>
-    <span class="txt">Duygularını genelde açıkça ifade eder.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="6">
-  <div class="item-content">
-    <span class="id">ID 6</span>
-    <span class="txt">Duygulara dayalı eylemlerin, dikkatli düşünce ve analizle yapılmış eylemler kadar sağlam olabileceğini sıkça görür.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="43">
-  <div class="item-content">
-    <span class="id">ID 43</span>
-    <span class="txt">Tartışmalarda genellikle çok sayıda spontane fikir üretir.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">Anda Kalma Yaklaşımı</span>
-      <span class="cat-counter">0</span>
-    </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Değişimci" data-id="40">
-  <div class="item-content">
-    <span class="id">ID 40</span>
-    <span class="txt">Geçmiş veya gelecekten ziyade şimdiki anın tadını çıkarmak daha önemlidir.</span>
+    <span class="id">ID 60</span>
+    <span class="txt">Başkaları tarafından açık fikirli olarak görülmek ister.</span>
   </div>
 </label>
 <label class="item">
   <input type="checkbox" class="chk" data-style="Değişimci" data-id="64">
   <div class="item-content">
     <span class="id">ID 64</span>
-    <span class="txt">İşler ters gittiğinde, omuz silkip bunu "deneyim sayarak" geçiştirmekten mutluluk duyar.</span>
+    <span class="txt">İnsanlar, onun çok fazla risk aldığını düşünebilir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="72">
+  <div class="item-content">
+    <span class="id">ID 72</span>
+    <span class="txt">Monoton aktiviteleri sıkıcı bulur.</span>
   </div>
 </label>
   </div>
@@ -600,39 +506,280 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Süreç Odaklı İlerleme</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Sosyal Etkileşim ve Toplantılara Katılım</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="7">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="23">
   <div class="item-content">
-    <span class="id">ID 7</span>
-    <span class="txt">Hazırlık ve uygulama için yeterli zamana sahip olduğu işlerden hoşlanır.</span>
+    <span class="id">ID 23</span>
+    <span class="txt">Pek çok aktiviteyle meşgul olmaktan zevk alır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="13">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="32">
+  <div class="item-content">
+    <span class="id">ID 32</span>
+    <span class="txt">Başkalarıyla aksiyon içinde olmayı sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="38">
+  <div class="item-content">
+    <span class="id">ID 38</span>
+    <span class="txt">Toplantılarda pek çok öneri ve fikirle katkıda bulunur.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="43">
+  <div class="item-content">
+    <span class="id">ID 43</span>
+    <span class="txt">İnsanlarla tartışmayı severim, bundan zevk alırım.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="67">
+  <div class="item-content">
+    <span class="id">ID 67</span>
+    <span class="txt">Toplantıları daha canlı ve neşeli hale getirmeyi sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="74">
+  <div class="item-content">
+    <span class="id">ID 74</span>
+    <span class="txt">Toplantılarda sık sık konuşur.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="79">
+  <div class="item-content">
+    <span class="id">ID 79</span>
+    <span class="txt">Sosyal ortamlarda dikkat çeken biri olduğu söylenebilir.</span>
+  </div>
+</label>
+  </div>
+</details>
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Heyecan ve Maceraya Açıklık</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="9">
+  <div class="item-content">
+    <span class="id">ID 9</span>
+    <span class="txt">Başkaları tarafından heyecan arayan, coşkulu biri olarak bilinir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="13">
   <div class="item-content">
     <span class="id">ID 13</span>
-    <span class="txt">İşi ayrıntılı ve titizlikle yapmaktan gurur duyar.</span>
+    <span class="txt">Yeni ve farklı deneyimlere girmeye isteklidir.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="25">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="22">
   <div class="item-content">
-    <span class="id">ID 25</span>
-    <span class="txt">Sonuca varmadan önce ayrıntılara dikkatle odaklanır.</span>
+    <span class="id">ID 22</span>
+    <span class="txt">Yeni şeyler denemeye heveslidir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="28">
+  <div class="item-content">
+    <span class="id">ID 28</span>
+    <span class="txt">Başkaları tarafından maceracı olarak görülmek ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="48">
+  <div class="item-content">
+    <span class="id">ID 48</span>
+    <span class="txt">Toplantılara heyecan getirmeye çalışır.</span>
+  </div>
+</label>
+  </div>
+</details>
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Bugün Odaklılık ve Pratiklik</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="1">
+  <div class="item-content">
+    <span class="id">ID 1</span>
+    <span class="txt">Eğer yapılması gereken bir şey varsa, hemen başlamak ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="11">
+  <div class="item-content">
+    <span class="id">ID 11</span>
+    <span class="txt">Çok ileri veya uzak düşünmemeyi tercih eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="57">
+  <div class="item-content">
+    <span class="id">ID 57</span>
+    <span class="txt">"Şimdiyi yaşa" yaklaşımını benimseme eğilimindedir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="68">
+  <div class="item-content">
+    <span class="id">ID 68</span>
+    <span class="txt">Pratik, o anda, oraya odaklanır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Değişimci" data-id="76">
+  <div class="item-content">
+    <span class="id">ID 76</span>
+    <span class="txt">Tartışmalarda çoğunlukla "bugünü yaşama" yaklaşımını savunur.</span>
+  </div>
+</label>
+  </div>
+</details>
+
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Dikkatli Gözlem ve Dinleme</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="18">
+  <div class="item-content">
+    <span class="id">ID 18</span>
+    <span class="txt">Bir kararı vermeden önce pek çok bilgiyi dikkatlice incelemeyi sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="20">
+  <div class="item-content">
+    <span class="id">ID 20</span>
+    <span class="txt">Toplantılara ne zaman katkıda bulunacağını çok dikkatli seçer.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="31">
+  <div class="item-content">
+    <span class="id">ID 31</span>
+    <span class="txt">Başkaları tarafından sessiz, sakin bir gözlemci olarak tanınır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="47">
+  <div class="item-content">
+    <span class="id">ID 47</span>
+    <span class="txt">Dinleme yeteneği gelişmiştir ve başkalarının konuşmasını dinlemekten hoşlanır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="51">
+  <div class="item-content">
+    <span class="id">ID 51</span>
+    <span class="txt">Fikirleri konuşmadan önce tüm yönleriyle düşünmek ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="63">
+  <div class="item-content">
+    <span class="id">ID 63</span>
+    <span class="txt">Toplantılarda konuşma sırası kendisinde olsa bile düşünmek için vakit ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="75">
+  <div class="item-content">
+    <span class="id">ID 75</span>
+    <span class="txt">Toplantılarda arka planda dinlemeyi tercih eder.</span>
+  </div>
+</label>
+  </div>
+</details>
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Karar Vermeden Önce Analiz</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="6">
+  <div class="item-content">
+    <span class="id">ID 6</span>
+    <span class="txt">Bir konuyu tüm yönleriyle düşünmeden sonuca varmayı sevmez.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="12">
+  <div class="item-content">
+    <span class="id">ID 12</span>
+    <span class="txt">Eyleme geçmeden önce her şeyin doğru olduğundan emin olmak ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="36">
+  <div class="item-content">
+    <span class="id">ID 36</span>
+    <span class="txt">Önemli kararlar vermeden önce "uyumak üzerine" tercih eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="40">
+  <div class="item-content">
+    <span class="id">ID 40</span>
+    <span class="txt">Hareket etmeden önce muhtemel alternatif seçeneklerin ağırlıklarını ve zorluklarını dikkatlice düşünür.</span>
   </div>
 </label>
 <label class="item">
   <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="55">
   <div class="item-content">
     <span class="id">ID 55</span>
-    <span class="txt">Bir rapor yazması gerekirse, son versiyondan önce birçok taslak oluşturur.</span>
+    <span class="txt">Bazı insanlar ona temkinli olduğunu düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="78">
+  <div class="item-content">
+    <span class="id">ID 78</span>
+    <span class="txt">Geniş veri setleri hakkında düşünmek için zaman harcamayı sever.</span>
   </div>
 </label>
   </div>
@@ -640,39 +787,48 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Analitik Değerlendirme Eğilimi</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Kapsamlı Veri Toplama ve Değerlendirme</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="16">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="3">
   <div class="item-content">
-    <span class="id">ID 16</span>
-    <span class="txt">Bir karara varmadan önce birçok alternatifi tartmayı sever.</span>
+    <span class="id">ID 3</span>
+    <span class="txt">Bir görüş oluşturmadan önce ilk elden veri toplayıp üzerinde çalışmayı sever.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="41">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="10">
   <div class="item-content">
-    <span class="id">ID 41</span>
-    <span class="txt">Tüm bilgilerin kapsamlı bir analizine dayalı kararların, sezgiye dayalı kararlardan daha sağlam olduğuna inanır.</span>
+    <span class="id">ID 10</span>
+    <span class="txt">Başkalarının bir konu üzerindeki görüşlerini öğrenmek için zaman harcar.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="60">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="17">
   <div class="item-content">
-    <span class="id">ID 60</span>
-    <span class="txt">Bir karara varmadan önce birçok alternatifi değerlendirmeyi sever.</span>
+    <span class="id">ID 17</span>
+    <span class="txt">Raporlarda tüm farklı görüşleri kapsamaya çalışır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="66">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="26">
   <div class="item-content">
-    <span class="id">ID 66</span>
-    <span class="txt">Eyleme geçmeden önce dikkatle düşünmek en iyisidir.</span>
+    <span class="id">ID 26</span>
+    <span class="txt">Kanıtları toplamak için zaman harcamaya inanır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="42">
+  <div class="item-content">
+    <span class="id">ID 42</span>
+    <span class="txt">Raporlar yazarken, her şeyin mükemmel olduğundan emin olana kadar bir çok taslak hazırlar.</span>
   </div>
 </label>
   </div>
@@ -680,10 +836,12 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Hata Riskine Duyarlılık</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Farklı Perspektifleri Değerlendirme</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -691,68 +849,42 @@
   <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="15">
   <div class="item-content">
     <span class="id">ID 15</span>
-    <span class="txt">Elindeki verileri özenle yorumlar ve sonuca varmakta acele etmez.</span>
+    <span class="txt">Bir sorunun her iki tarafını da değerlendirmek ister.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="28">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="30">
   <div class="item-content">
-    <span class="id">ID 28</span>
-    <span class="txt">Sonuçlara çok hızlı varmaktan kaçınır.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="36">
-  <div class="item-content">
-    <span class="id">ID 36</span>
-    <span class="txt">Bir işi son teslim tarihine yetiştirmek için aceleyle bitirmek zorunda kalmak onu endişelendirir.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="39">
-  <div class="item-content">
-    <span class="id">ID 39</span>
-    <span class="txt">İşlerin aceleye getirilmesini isteyen insanlar onu sıkça sinirlendirir.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">Gözlem ve Veri Odaklılık</span>
-      <span class="cat-counter">0</span>
-    </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="29">
-  <div class="item-content">
-    <span class="id">ID 29</span>
-    <span class="txt">Mümkün olduğunca çok bilgi kaynağı olmasını tercih eder.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="31">
-  <div class="item-content">
-    <span class="id">ID 31</span>
-    <span class="txt">Kendi görüşünü ortaya koymadan önce başkalarının bakış açılarını dinler.</span>
+    <span class="id">ID 30</span>
+    <span class="txt">Alternatif seçenekleri sonuçlandırmadan önce dikkatlice düşünür.</span>
   </div>
 </label>
 <label class="item">
   <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="33">
   <div class="item-content">
     <span class="id">ID 33</span>
-    <span class="txt">Tartışmalarda, diğer katılımcıların manevralarını izlemekten hoşlanır.</span>
+    <span class="txt">Başkalarının davranışlarını analiz etmeyi ve yorumlamayı sever.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="76">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="46">
   <div class="item-content">
-    <span class="id">ID 76</span>
-    <span class="txt">İnsanların ne düşündüğünü öğrenmeye her zaman ilgi duyar.</span>
+    <span class="id">ID 46</span>
+    <span class="txt">Olayların geniş bir resmini görmekten zevk alır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="58">
+  <div class="item-content">
+    <span class="id">ID 58</span>
+    <span class="txt">Arkadaşları çok dikkatli olduğu konusunda şikâyet edebilir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="77">
+  <div class="item-content">
+    <span class="id">ID 77</span>
+    <span class="txt">İnsan davranışlarını gözlemlemeyi çekici bulur.</span>
   </div>
 </label>
   </div>
@@ -760,39 +892,112 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Dinleyici Odaklı İletişim</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Sabırlı ve Detaylı Çalışma</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="46">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="8">
   <div class="item-content">
-    <span class="id">ID 46</span>
-    <span class="txt">Olaylara dışardan bakıp tüm bakış açılarını değerlendirmeyi tercih eder.</span>
+    <span class="id">ID 8</span>
+    <span class="txt">Bir tartışma veya projenin tüm yönlerini incelemek için zaman harcamaktan zevk alır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="52">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="14">
   <div class="item-content">
-    <span class="id">ID 52</span>
-    <span class="txt">Sosyal sohbetler yerine insanlarla belirli konuları konuşma eğilimindedir.</span>
+    <span class="id">ID 14</span>
+    <span class="txt">Konuların kapsamlı bir şekilde incelenmesi gerektiğini düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="24">
+  <div class="item-content">
+    <span class="id">ID 24</span>
+    <span class="txt">Çok sabırsız ve aceleci kişilerin işi iyi yapamamakta olduğunu düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="25">
+  <div class="item-content">
+    <span class="id">ID 25</span>
+    <span class="txt">Başkaları onun yavaş karar verdiğini düşünebilir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="29">
+  <div class="item-content">
+    <span class="id">ID 29</span>
+    <span class="txt">İşleri dikkatle ve titizlikle yapmaya çalışır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="61">
+  <div class="item-content">
+    <span class="id">ID 61</span>
+    <span class="txt">Bir işin aceleye getirilmesi onu rahatsız eder.</span>
   </div>
 </label>
 <label class="item">
   <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="62">
   <div class="item-content">
     <span class="id">ID 62</span>
-    <span class="txt">Tartışmalarda ön plana çıkıp konuşmayı yönlendirmek yerine geri planda kalır.</span>
+    <span class="txt">Başkaları tarafından detaylara takılan biri olarak düşünülebilir.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="67">
+  <input type="checkbox" class="chk" data-style="Yansıtıcı" data-id="66">
   <div class="item-content">
-    <span class="id">ID 67</span>
-    <span class="txt">Genelde, konuşmaktan çok dinler.</span>
+    <span class="id">ID 66</span>
+    <span class="txt">Başkalarının aceleci davranması onu rahatsız eder.</span>
+  </div>
+</label>
+  </div>
+</details>
+
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Sistematik Düşünce ve Tutarlılık</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="37">
+  <div class="item-content">
+    <span class="id">ID 37</span>
+    <span class="txt">Fikirlerin tüm parçalarının uyumlu bir yapı içinde tutarlı olması gerektiğini düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="56">
+  <div class="item-content">
+    <span class="id">ID 56</span>
+    <span class="txt">Organize ve sistematik düşünme yeteneği için değer verilir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="65">
+  <div class="item-content">
+    <span class="id">ID 65</span>
+    <span class="txt">İnsanların başkalarının fikirlerini mantıklılığına göre sınamaları gerektiğine inanır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="72">
+  <div class="item-content">
+    <span class="id">ID 72</span>
+    <span class="txt">Mantıklı, analitik yaklaşımı severim; bunun iyi olduğunu düşünürüm.</span>
   </div>
 </label>
   </div>
@@ -800,10 +1005,96 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Sistematik Akıl Yürütme</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Rasyonel ve Mantıklı Yaklaşım</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="16">
+  <div class="item-content">
+    <span class="id">ID 16</span>
+    <span class="txt">Duyguların ve hislerin işleyişe müdahale etmemesi gerektiğini düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="18">
+  <div class="item-content">
+    <span class="id">ID 18</span>
+    <span class="txt">Mantıksal ve rasyonel kişileri takdir eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="23">
+  <div class="item-content">
+    <span class="id">ID 23</span>
+    <span class="txt">Bir şeyi açık bir amacı ve rasyonel bir nedeni olmaksızın yapmayı reddeder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="30">
+  <div class="item-content">
+    <span class="id">ID 30</span>
+    <span class="txt">Mantıklı açıklamalardan hoşlanır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="44">
+  <div class="item-content">
+    <span class="id">ID 44</span>
+    <span class="txt">Kavramlar, modeller ve teorilerle ilgilenmeyi sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="50">
+  <div class="item-content">
+    <span class="id">ID 50</span>
+    <span class="txt">Çok öznel ve sezgisel düşünen insanlara güvenemez.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="57">
+  <div class="item-content">
+    <span class="id">ID 57</span>
+    <span class="txt">Her şeyin rasyonel bir açıklaması olması gerektiğini düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="64">
+  <div class="item-content">
+    <span class="id">ID 64</span>
+    <span class="txt">Duygusal ve öznel konuları tartışmaktan zevk almaz.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="70">
+  <div class="item-content">
+    <span class="id">ID 70</span>
+    <span class="txt">Rasyonel, nesnel yaklaşım sergilemeyi sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="80">
+  <div class="item-content">
+    <span class="id">ID 80</span>
+    <span class="txt">Mantıksız görünen insanları eleştirir.</span>
+  </div>
+</label>
+  </div>
+</details>
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Soru Sorma ve Eleştirel Değerlendirme</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -811,35 +1102,42 @@
   <input type="checkbox" class="chk" data-style="Kuramcı" data-id="3">
   <div class="item-content">
     <span class="id">ID 3</span>
-    <span class="txt">Sorunları adım adım yaklaşımla çözme eğilimindedir.</span>
+    <span class="txt">Sorular sormayı ve başkalarını sorgulamayı sever.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="26">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="9">
+  <div class="item-content">
+    <span class="id">ID 9</span>
+    <span class="txt">İyi sorular sorma yeteneğini gelişmiştir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="13">
+  <div class="item-content">
+    <span class="id">ID 13</span>
+    <span class="txt">Bir konseptle ilk karşılaştığında onu sorgular ve varsayımları test eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="26">  
   <div class="item-content">
     <span class="id">ID 26</span>
-    <span class="txt">Anlık fikir üretmekte zorlanır.</span>
+    <span class="txt">İlginç fikirler ve kavramlar hakkında sorular sorma eğilimindedir.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="47">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="60">
   <div class="item-content">
-    <span class="id">ID 47</span>
-    <span class="txt">Başkalarının argümanlarındaki çelişkileri ve zayıflıkları sıklıkla fark eder.</span>
+    <span class="id">ID 60</span>
+    <span class="txt">Varsayımları sorgulamayı sever.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="57">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="74">
   <div class="item-content">
-    <span class="id">ID 57</span>
-    <span class="txt">Sonuca mantıklı bir yaklaşımla ulaşmayı ister.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="51">
-  <div class="item-content">
-    <span class="id">ID 51</span>
-    <span class="txt">Akılcı ve mantıklı düşüncenin kazanacağına inanır.</span>
+    <span class="id">ID 74</span>
+    <span class="txt">İnsanları "Bunu nereden biliyorsun?" diye sorarak zorlama eğilimindedir.</span>
   </div>
 </label>
   </div>
@@ -847,39 +1145,69 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Nesnel ve Analitik Tutum</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Prensipli ve Disiplinli Düşünce</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="14">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="7">
   <div class="item-content">
-    <span class="id">ID 14</span>
-    <span class="txt">Mantıklı ve analitik kişilerle daha iyi anlaşırken, spontane ve "irrasyonel" kişilerle daha az uyum sağlar.</span>
+    <span class="id">ID 7</span>
+    <span class="txt">Temel ilkelere, teorilere ve sistemlere uygun düşünme yaklaşımını benimser.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="61">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="11">
   <div class="item-content">
-    <span class="id">ID 61</span>
-    <span class="txt">Tartışmalarda çoğu zaman duygulardan bağımsız ve nesnel kalır.</span>
+    <span class="id">ID 11</span>
+    <span class="txt">Disiplinli bir yaklaşımı benimser.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="68">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="22">
   <div class="item-content">
-    <span class="id">ID 68</span>
-    <span class="txt">Mantıksal tutarlılık göstermeyen davranışlara karşı tahammülü düşüktür.</span>
+    <span class="id">ID 22</span>
+    <span class="txt">Zaman zaman uzun vadeli planları takip etmeyi tercih eder.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="78">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="32">
   <div class="item-content">
-    <span class="id">ID 78</span>
-    <span class="txt">Öznel veya belirsiz konulardan uzak durur.</span>
+    <span class="id">ID 32</span>
+    <span class="txt">Metodik olmayı tercih eder; belirlenmiş bir süreçte devam etmeyi sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="43">
+  <div class="item-content">
+    <span class="id">ID 43</span>
+    <span class="txt">Temel prensiplere bağlı kalmayı tercih eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="45">
+  <div class="item-content">
+    <span class="id">ID 45</span>
+    <span class="txt">Metodoloji ve tekniklerle ilgilenmekten zevk alır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="49">
+  <div class="item-content">
+    <span class="id">ID 49</span>
+    <span class="txt">Başkalarının düzenli, organize olduğunu düşünmesini ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="69">
+  <div class="item-content">
+    <span class="id">ID 69</span>
+    <span class="txt">Uzun vadeli sonuçlar hakkında düşünme eğilimindedir.</span>
   </div>
 </label>
   </div>
@@ -887,90 +1215,12 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Metodik ve Düzenli Çalışma</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Nesnellik ve Tarafsızlık</span>
     </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="12">
-  <div class="item-content">
-    <span class="id">ID 12</span>
-    <span class="txt">Öz disiplini önemser.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="18">
-  <div class="item-content">
-    <span class="id">ID 18</span>
-    <span class="txt">Düzensiz şeylerden hoşlanmaz, işleri düzenli ve sistemli hâle getirmeyi tercih eder.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="20">
-  <div class="item-content">
-    <span class="id">ID 20</span>
-    <span class="txt">Eylemlerini genel bir ilke, standart veya inanca dayandırmayı sever.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="42">
-  <div class="item-content">
-    <span class="id">ID 42</span>
-    <span class="txt">Mükemmeliyetçi olma eğilimi vardır.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="77">
-  <div class="item-content">
-    <span class="id">ID 77</span>
-    <span class="txt">Toplantıların belirlenen gündeme uygun, metodik şekilde yürütülmesini sever.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">Kavramsal ve Teorik Çerçeve Eğilimi</span>
+    <div class="cat-meta">
       <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
     </div>
-    <div class="cat-icon">▼</div>
-  </summary>
-  <div class="items">
-    
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="8">
-  <div class="item-content">
-    <span class="id">ID 8</span>
-    <span class="txt">İnsanlara, kendi temel varsayımları hakkında farkındalık sağlayacak sorular sorar.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="63">
-  <div class="item-content">
-    <span class="id">ID 63</span>
-    <span class="txt">Yaptığı mevcut eylemleri daha uzun vadeli, büyük resimle ilişkilendirebilmeyi sever.</span>
-  </div>
-</label>
-<label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="75">
-  <div class="item-content">
-    <span class="id">ID 75</span>
-    <span class="txt">Olayların ve durumların temelindeki varsayımları, prensipleri ve teorileri keşfetmeye meraklıdır.</span>
-  </div>
-</label>
-  </div>
-</details>
-<details class="cat">
-  <summary>
-    <div class="cat-header">
-      <span class="cat-title">İlkesel Tutarlılık Yaklaşımı</span>
-      <span class="cat-counter">0</span>
-    </div>
-    <div class="cat-icon">▼</div>
   </summary>
   <div class="items">
     
@@ -978,21 +1228,49 @@
   <input type="checkbox" class="chk" data-style="Kuramcı" data-id="1">
   <div class="item-content">
     <span class="id">ID 1</span>
-    <span class="txt">Doğru ve yanlış, iyi ve kötü konusunda güçlü inançları vardır.</span>
+    <span class="txt">Mesafeli, nesnel bir şekilde olaylara yaklaşmaya çalışır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="22">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="12">
   <div class="item-content">
-    <span class="id">ID 22</span>
-    <span class="txt">İş yerinde insanlarla genelde mesafeli ve resmî ilişkiler kurar.</span>
+    <span class="id">ID 12</span>
+    <span class="txt">Başkaları tarafından tarafsız olarak tanınır.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="30">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="19">
   <div class="item-content">
-    <span class="id">ID 30</span>
-    <span class="txt">Yüzeysel, yeterince ciddiyet göstermeyen insanlar genellikle onu rahatsız eder.</span>
+    <span class="id">ID 19</span>
+    <span class="txt">Başkalarının objektif olmadığında üzülür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="35">
+  <div class="item-content">
+    <span class="id">ID 35</span>
+    <span class="txt">Toplantılarda çok kişisel konuşmalardan rahatsızlık duyar.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="47">
+  <div class="item-content">
+    <span class="id">ID 47</span>
+    <span class="txt">Başkalarının şaka yaptığını düşünebileceği, çok ciddi olabilir.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="52">
+  <div class="item-content">
+    <span class="id">ID 52</span>
+    <span class="txt">Konu dışına çıkmayı sevmez.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="66">
+  <div class="item-content">
+    <span class="id">ID 66</span>
+    <span class="txt">Başkaları tarafından çok sert/keskin olarak tanınabilir.</span>
   </div>
 </label>
   </div>
@@ -1000,25 +1278,161 @@
 <details class="cat">
   <summary>
     <div class="cat-header">
-      <span class="cat-title">Pratik Fayda Odaklılık</span>
-      <span class="cat-counter">0</span>
+      <span class="cat-title">Mükemmeliyetçilik ve Standartlara Bağlılık</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Uygulamacı" data-id="9">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="5">
   <div class="item-content">
-    <span class="id">ID 9</span>
-    <span class="txt">Bir şeyin pratikte işe yarayıp yaramadığı onun için daha önemlidir.</span>
+    <span class="id">ID 5</span>
+    <span class="txt">Gelişigüzelliği sevmez ve her şeyin uygun bir düzen içinde olmasını ister.</span>
   </div>
 </label>
 <label class="item">
-  <input type="checkbox" class="chk" data-style="Uygulamacı" data-id="11">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="15">
   <div class="item-content">
-    <span class="id">ID 11</span>
-    <span class="txt">Yeni bir fikir veya yaklaşım duyduğunda, nasıl kullanacağını araştırır.</span>
+    <span class="id">ID 15</span>
+    <span class="txt">Yüksek standartlar koymayı sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="20">
+  <div class="item-content">
+    <span class="id">ID 20</span>
+    <span class="txt">Genellikle mükemmeliyetçi olarak tanınır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="25">
+  <div class="item-content">
+    <span class="id">ID 25</span>
+    <span class="txt">Düzenli bir yaşam tarzı sürdürmeyi tercih eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="34">
+  <div class="item-content">
+    <span class="id">ID 34</span>
+    <span class="txt">Belirsizlik ve tutarsızlık ile rahatsız olur.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="41">
+  <div class="item-content">
+    <span class="id">ID 41</span>
+    <span class="txt">Düzensiz şeyler ve insanlar onu rahatsız eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="53">
+  <div class="item-content">
+    <span class="id">ID 53</span>
+    <span class="txt">Net yapı ve amacı olmayan şeyler onu rahatsız eder.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="63">
+  <div class="item-content">
+    <span class="id">ID 63</span>
+    <span class="txt">Başkaları tarafından titiz olarak tanınır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="68">
+  <div class="item-content">
+    <span class="id">ID 68</span>
+    <span class="txt">Çoğunlukla insanların yeterince rasyonel olmadığını düşünür.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="78">
+  <div class="item-content">
+    <span class="id">ID 78</span>
+    <span class="txt">Tasarım ve sunum bakımından güzel, düzenli şeyleri severim.</span>
+  </div>
+</label>
+  </div>
+</details>
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Entelektüel Merak</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="27">
+  <div class="item-content">
+    <span class="id">ID 27</span>
+    <span class="txt">Zor sorulara cevap aramayı sever.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="39">
+  <div class="item-content">
+    <span class="id">ID 39</span>
+    <span class="txt">Karmaşık konular hakkında düşünmekten zevk alır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="51">
+  <div class="item-content">
+    <span class="id">ID 51</span>
+    <span class="txt">Ufuk açıcı fikirlerden ve kavramlardan zevk alır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="59">
+  <div class="item-content">
+    <span class="id">ID 59</span>
+    <span class="txt">Entelektüel sohbetlerden zevk alır.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Kuramcı" data-id="75">
+  <div class="item-content">
+    <span class="id">ID 75</span>
+    <span class="txt">Kendini entelektüel olarak kabul eder.</span>
+  </div>
+</label>
+  </div>
+</details>
+
+<details class="cat">
+  <summary>
+    <div class="cat-header">
+      <span class="cat-title">Somut Sonuç Odaklılık</span>
+    </div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
+  </summary>
+  <div class="items">
+    
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Uygulamacı" data-id="8">
+  <div class="item-content">
+    <span class="id">ID 8</span>
+    <span class="txt">Bir şeylerin nasıl yapıldığını bilmek ister.</span>
+  </div>
+</label>
+<label class="item">
+  <input type="checkbox" class="chk" data-style="Uygulamacı" data-id="10">
+  <div class="item-content">
+    <span class="id">ID 10</span>
+    <span class="txt">Bir şeyin işe yarayıp yaramadığını görmek için denemek ister.</span>
   </div>
 </label>
 <label class="item">
@@ -1048,9 +1462,11 @@
   <summary>
     <div class="cat-header">
       <span class="cat-title">Teoriden Çok Uygulamaya Odaklanma</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -1088,9 +1504,11 @@
   <summary>
     <div class="cat-header">
       <span class="cat-title">Doğrudan ve Net İletişim</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -1135,9 +1553,11 @@
   <summary>
     <div class="cat-header">
       <span class="cat-title">İşe Yarar Yapıya Uyum</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -1161,9 +1581,11 @@
   <summary>
     <div class="cat-header">
       <span class="cat-title">Hızlı Aksiyona Geçme Eğilimi</span>
-      <span class="cat-counter">0</span>
     </div>
-    <div class="cat-icon">▼</div>
+    <div class="cat-meta">
+      <span class="cat-counter">0</span>
+      <span class="cat-icon">▼</span>
+    </div>
   </summary>
   <div class="items">
     
@@ -1216,22 +1638,21 @@
   const resultBox = document.getElementById('resultBox');
   const countsEl = document.getElementById('counts');
   const msgEl = document.getElementById('msg');
-  const catCounters = document.querySelectorAll('.cat-counter');
 
-  // Kategori sayaçlarını güncelle
+  // Kategori sayaçlarını güncelle - SADECE CSS CLASS KULLANIMI
   function updateCategoryCounters() {
     const categories = document.querySelectorAll('.cat');
     
-    categories.forEach((cat, index) => {
+    categories.forEach((cat) => {
       const counter = cat.querySelector('.cat-counter');
       const checkedCount = cat.querySelectorAll('.chk:checked').length;
       counter.textContent = checkedCount;
       
-      // Sayaç rengini güncelle
+      // CSS class ile renk yönetimi - JS ile inline style YOK!
       if (checkedCount > 0) {
-        counter.style.backgroundColor = '#2e7d32'; // Yeşil
+        cat.classList.add('has-selection');
       } else {
-        counter.style.backgroundColor = '#0066cc'; // Mavi
+        cat.classList.remove('has-selection');
       }
     });
   }
